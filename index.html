@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivative Applications in Malaysian Agrotech: Oil Palm Growth</title>
+    
+    <!-- Tailwind CSS for Modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        palmgreen: {
+                            50: '#f2f8f3',
+                            100: '#e1efe4',
+                            600: '#2d6a4f',
+                            700: '#1b4332',
+                            800: '#081c15',
+                        },
+                        harvestgold: {
+                            500: '#d4a373',
+                            600: '#c58b58',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-palmgreen-50 text-palmgreen-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-palmgreen-700 text-white shadow-md border-b-4 border-harvestgold-500">
+        <div class="container mx-auto px-4 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2.5 rounded-full text-palmgreen-700 shadow">
+                    <i class="fa-solid fa-seedling text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Agro-Bioscience Derivative Visualizer</h1>
+                    <p class="text-xs text-palmgreen-100 uppercase tracking-widest font-semibold">SFA: Agrotech Academic Toolkit (Malaysia)</p>
+                </div>
+            </div>
+            <div class="bg-palmgreen-800/60 px-4 py-2 rounded-lg border border-palmgreen-600 text-sm text-center md:text-right">
+                <span class="block text-harvestgold-500 font-bold"><i class="fa-solid fa-user-graduation mr-1"></i> Student Focus</span>
+                <span class="text-palmgreen-100 font-medium">Sustainable Food & Agriculture: Agrotech</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Bioscience Background & Mathematical Models (5 cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Overview Card -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-palmgreen-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-palmgreen-600 text-xl"><i class="fa-solid fa-circle-info"></i></span>
+                    <h2 class="text-lg font-bold text-palmgreen-700">The Agrotech Problem Statement</h2>
+                </div>
+                <p class="text-sm leading-relaxed text-gray-700">
+                    In Malaysian plantations, managing the height of the hybrid <strong>Tenera Oil Palm (<em>Elaeis guineensis</em>)</strong> is critical. As palms grow too tall, harvesting Fresh Fruit Bunches (FFB) using manual poles (<em>pahat</em> and <em>sabit</em>) becomes highly labor-intensive, hazardous, and economically unviable, triggering the replanting cycle around Year 25.
+                </p>
+                <div class="mt-4 p-3.5 bg-palmgreen-50 rounded-xl border-l-4 border-palmgreen-600 text-xs text-gray-600">
+                    <span class="font-bold text-palmgreen-700 block mb-1">Why Derivatives Matter in Agrotech:</span>
+                    While the height function $H(t)$ tells us how tall the palm is at any year, the <strong>first derivative $H'(t)$</strong> measures the instantaneous vertical growth rate (growth velocity). Tracking this allows agronomists to determine when fertilizer inputs yield maximum vegetative expansion versus when resources shift to oil synthesis.
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling Card -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-palmgreen-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-palmgreen-600 text-xl"><i class="fa-solid fa-square-root-variable"></i></span>
+                    <h2 class="text-lg font-bold text-palmgreen-700">Mathematical Growth Models</h2>
+                </div>
+                
+                <p class="text-xs text-gray-500 mb-4">
+                    Based on physiological growth models of Malaysian Tenera palms, height over time can be modeled using a modified Sigmoidal (Logistic) Growth Curve:
+                </p>
+
+                <!-- Mathematical Formulas -->
+                <div class="space-y-4 bg-palmgreen-50/50 p-4 rounded-xl border border-palmgreen-100">
+                    <div>
+                        <span class="text-xs font-semibold text-palmgreen-700 uppercase tracking-wider block mb-1">1. Trunk Height Function \(H(t)\)</span>
+                        <div class="text-sm py-2 px-3 bg-white rounded-lg border border-gray-100 font-mono shadow-sm">
+                            $$H(t) = \frac{12}{1 + 5 e^{-0.22 t}}$$
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-1">
+                            Where $H$ is trunk height (m), $t$ is years in field. Max potential height asymptote is $12\text{m}$.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-semibold text-palmgreen-700 uppercase tracking-wider block mb-1">2. First Derivative \(H'(t)\) [Growth Velocity]</span>
+                        <div class="text-sm py-2 px-3 bg-white rounded-lg border border-gray-100 font-mono shadow-sm">
+                            $$H'(t) = \frac{13.2 e^{-0.22 t}}{(1 + 5 e^{-0.22 t})^2}$$
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-1">
+                            Calculated via the chain and quotient rules. Measures physical growth velocity in $\text{meters/year}$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic References -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-palmgreen-100 text-xs">
+                <span class="font-bold text-palmgreen-700 block mb-2"><i class="fa-solid fa-book-bookmark mr-1"></i> Scientific Grounding & Data Sources</span>
+                <ul class="space-y-2 text-gray-600 list-disc pl-4">
+                    <li>
+                        <strong>Malaysian Palm Oil Board (MPOB):</strong> 
+                        Height parameterizations adapted from yield-to-height correlation archives 
+                        <a href="http://mpob.gov.my" target="_blank" class="text-palmgreen-600 hover:underline inline-flex items-center gap-0.5 font-semibold">MPOB Portal <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>.
+                    </li>
+                    <li>
+                        <strong>UPM Agronomy Research:</strong> 
+                        Sigmoidal curves mapping dry matter partitioning in hybrid Tenera palms 
+                        <a href="https://sciencejournal.upm.edu.my" target="_blank" class="text-palmgreen-600 hover:underline inline-flex items-center gap-0.5 font-semibold">Pertanika JST <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Charts and Analytical Interface (7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Interactive Dashboard & Simulator -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-palmgreen-100 flex flex-col gap-6">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-palmgreen-700 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-harvestgold-500"></i> Interactive Plantation Growth Simulator
+                        </h2>
+                        <p class="text-xs text-gray-500">Click on either chart or scrub the timeline to perform instant calculus computations</p>
+                    </div>
+                    <!-- Quick Manual Selector Slider -->
+                    <div class="flex items-center gap-3 bg-palmgreen-50 px-3 py-1.5 rounded-lg border border-palmgreen-100">
+                        <label for="yearSlider" class="text-xs font-bold text-palmgreen-700 whitespace-nowrap">Year of Palm:</label>
+                        <input type="range" id="yearSlider" min="0" max="25" step="0.5" value="7" class="w-24 h-1.5 bg-palmgreen-200 rounded-lg appearance-none cursor-pointer accent-palmgreen-600">
+                        <span id="sliderVal" class="text-sm font-extrabold text-palmgreen-700 min-w-[2.5rem] text-right">7.0</span>
+                    </div>
+                </div>
+
+                <!-- Charts Container (Stacked to avoid crowding) -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="relative bg-gray-50 p-3 rounded-xl border border-gray-100">
+                        <span class="absolute top-2 right-3 text-[10px] bg-palmgreen-600 text-white px-2 py-0.5 rounded-full font-bold z-10">HEIGHT f(x)</span>
+                        <div class="h-44 w-full">
+                            <canvas id="heightChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="relative bg-gray-50 p-3 rounded-xl border border-gray-100">
+                        <span class="absolute top-2 right-3 text-[10px] bg-harvestgold-600 text-white px-2 py-0.5 rounded-full font-bold z-10">VELOCITY f'(x)</span>
+                        <div class="h-44 w-full">
+                            <canvas id="velocityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculation Output Card -->
+                <div class="bg-gradient-to-r from-palmgreen-700 to-palmgreen-800 text-white p-5 rounded-xl shadow-md border-t-4 border-harvestgold-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs uppercase tracking-widest font-bold text-harvestgold-500"><i class="fa-solid fa-calculator mr-1"></i> Live Real-Time Calculus Output</span>
+                        <span class="text-xs bg-palmgreen-600 px-2 py-0.5 rounded text-palmgreen-100 font-bold">Selected Year: <span id="calcYear">7.0</span></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <!-- Height Output -->
+                        <div class="bg-palmgreen-800/50 p-3 rounded-lg border border-palmgreen-600/50">
+                            <span class="text-xs text-palmgreen-200 block mb-1">Calculated Trunk Height \(H(t)\)</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-2xl font-black text-white" id="outHeight">5.61</span>
+                                <span class="text-sm text-palmgreen-200">meters</span>
+                            </div>
+                            <span class="text-[10px] text-palmgreen-300 block font-mono mt-1" id="katexHeightEq">
+                                H(7.0) = 12 / (1 + 5e^{-0.22*7})
+                            </span>
+                        </div>
+
+                        <!-- Velocity Output -->
+                        <div class="bg-palmgreen-800/50 p-3 rounded-lg border border-palmgreen-600/50">
+                            <span class="text-xs text-palmgreen-200 block mb-1">Growth Velocity (Derivative) \(H'(t)\)</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-2xl font-black text-harvestgold-500" id="outVelocity font-bold">0.65</span>
+                                <span class="text-sm text-palmgreen-200" id="outVelocityUnit">m/year</span>
+                            </div>
+                            <span class="text-[10px] text-palmgreen-300 block font-mono mt-1" id="katexVelocityEq">
+                                H'(7.0) = ...
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Layman Bioscience Explanation (Tailored dynamically to biological stage) -->
+                    <div class="bg-white text-gray-800 p-4 rounded-lg border-l-4 border-harvestgold-500">
+                        <span class="text-xs font-bold text-palmgreen-700 block mb-1 uppercase tracking-wider">
+                            <i class="fa-solid fa-seedling text-palmgreen-600"></i> Agricultural Layman Translation (Interpretation)
+                        </span>
+                        <p id="laymanText" class="text-xs leading-relaxed text-gray-700">
+                            At Year 7, this palm is experiencing its peak vegetative sprint. The palm is growing rapidly to escape understory shade and access optimal solar radiation. Fertilizer allocations of NPK (Nitrogen-Phosphorus-Potassium) are highly critical at this juncture to sustain this growth spurt!
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-palmgreen-800 text-palmgreen-100 py-6 border-t border-palmgreen-700 text-xs">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Malaysia Agrotech Academic Resources. Simulated with physical constants of Tenera species.</p>
+            <div class="flex gap-4">
+                <span class="text-palmgreen-300">Formulated for University Bioscience Education</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic & Chart.js Implementation -->
+    <script>
+        // Constants for the mathematical models
+        const MaxHeight = 12; // L
+        const k = 0.22;       // rate of growth
+        const scaleFactor = 5; // vertical placement scale constant
+
+        // Height H(t) calculation
+        function calculateHeight(t) {
+            return MaxHeight / (1 + scaleFactor * Math.exp(-k * t));
+        }
+
+        // Derivative H'(t) calculation
+        function calculateDerivative(t) {
+            const expTerm = Math.exp(-k * t);
+            const numerator = MaxHeight * scaleFactor * k * expTerm;
+            const denominator = Math.pow(1 + scaleFactor * expTerm, 2);
+            return numerator / denominator;
+        }
+
+        // Dynamic Layman bioscience interpretations tailored to biological lifecycle phases
+        function getLaymanInterpretation(t, height, velocity) {
+            const velCm = (velocity * 100).toFixed(1);
+            if (t <= 3) {
+                return `<strong>Immature Phase (Muda):</strong> At Year ${t}, the palm is freshly established in the field. It is small (around ${height.toFixed(1)}m tall) and growing slowly at about ${velCm} cm per year. Most biological energy is currently invested into establishing deep root networks rather than vertical trunk growth.`;
+            } else if (t > 3 && t <= 8) {
+                return `<strong>Peak Vegetative Sprint Phase:</strong> At Year ${t}, the palm is growing at its maximum rate of <strong>${velCm} cm/year</strong>! It is rapidly stretching upward to escape canopy shade. Agronomists must supply intensive nitrogenous fertilizers now to feed this high-energy vegetative growth.`;
+            } else if (t > 8 && t <= 15) {
+                return `<strong>Adolescent Steady Production Phase:</strong> At Year ${t}, trunk height is ${height.toFixed(1)}m. Growth velocity has dropped to ${velCm} cm/year. Biological energy is actively shifting from vegetative trunk stretching to reproductive output—yielding heavier Fresh Fruit Bunches (FFB) for palm oil production.`;
+            } else if (t > 15 && t <= 22) {
+                return `<strong>Mature Asymptotic Phase:</strong> At Year ${t}, trunk growth has significantly slowed to ${velCm} cm/year. The palm has reached near maximum height (${height.toFixed(1)}m). Energy partitioning to trunk growth is minimal; almost all resources are directed into oil synthesis and FFB yield.`;
+            } else {
+                return `<strong>Replanting Critical Phase:</strong> At Year ${t}, the palm is incredibly tall (${height.toFixed(1)}m) and growth has virtually halted (${velCm} cm/year). Harvesting at this height is highly hazardous and inefficient for manual workers. Plantations typically schedule land clearance and replanting at this point.`;
+            }
+        }
+
+        // Generate Dataset points
+        const years = [];
+        const heightData = [];
+        const velocityData = [];
+        
+        for (let i = 0; i <= 25; i += 0.5) {
+            years.push(i);
+            heightData.push(calculateHeight(i));
+            velocityData.push(calculateDerivative(i));
+        }
+
+        let heightChart, velocityChart;
+
+        // Custom vertical line plugin for highlighting the selected year
+        const highlightLinePlugin = {
+            id: 'highlightLine',
+            afterDraw: (chart) => {
+                if (window.selectedYear !== undefined) {
+                    const ctx = chart.ctx;
+                    const xAxis = chart.scales.x;
+                    const yAxis = chart.scales.y;
+                    
+                    // Convert year to pixel coordinate on X axis
+                    const xPixel = xAxis.getPixelForValue(window.selectedYear);
+                    
+                    if (xPixel >= xAxis.left && xPixel <= xAxis.right) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(xPixel, yAxis.top);
+                        ctx.lineTo(xPixel, yAxis.bottom);
+                        ctx.strokeStyle = '#d4a373'; // gold line
+                        ctx.lineWidth = 2;
+                        ctx.setLineDash([5, 5]);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+        };
+
+        // Initialize Charts
+        function initCharts() {
+            const ctxHeight = document.getElementById('heightChart').getContext('2d');
+            const ctxVelocity = document.getElementById('velocityChart').getContext('2d');
+
+            const heightConfig = {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'Trunk Height (meters)',
+                        data: heightData,
+                        borderColor: '#2d6a4f',
+                        backgroundColor: 'rgba(45, 106, 79, 0.1)',
+                        fill: true,
+                        tension: 0.1,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        pointHitRadius: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Years in Field (t)', font: { size: 10, weight: 'bold' } },
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Height (meters)', font: { size: 10, weight: 'bold' } },
+                            min: 0,
+                            max: 13,
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        }
+                    },
+                    onClick: (event, elements, chart) => {
+                        handleChartClick(event, chart);
+                    }
+                },
+                plugins: [highlightLinePlugin]
+            };
+
+            const velocityConfig = {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'Growth Rate (meters/year)',
+                        data: velocityData,
+                        borderColor: '#c58b58',
+                        backgroundColor: 'rgba(197, 139, 88, 0.1)',
+                        fill: true,
+                        tension: 0.1,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        pointHitRadius: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Years in Field (t)', font: { size: 10, weight: 'bold' } },
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Rate of Change (m/year)', font: { size: 10, weight: 'bold' } },
+                            min: 0,
+                            max: 0.8,
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        }
+                    },
+                    onClick: (event, elements, chart) => {
+                        handleChartClick(event, chart);
+                    }
+                },
+                plugins: [highlightLinePlugin]
+            };
+
+            heightChart = new Chart(ctxHeight, heightConfig);
+            velocityChart = new Chart(ctxVelocity, velocityConfig);
+        }
+
+        // Handle direct chart click interactions
+        function handleChartClick(event, chart) {
+            const points = chart.getElementsAtEventForMode(event, 'nearest', { intersect: false }, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                const yearVal = chart.data.labels[firstPoint.index];
+                updateAll(yearVal);
+            } else {
+                // Approximate fallback using pixel calculation if direct click on points didn't register cleanly
+                const xAxis = chart.scales.x;
+                const canvasPosition = Chart.helpers.getRelativePosition(event, chart);
+                const yearVal = xAxis.getValueForPixel(canvasPosition.x);
+                if (yearVal >= 0 && yearVal <= 25) {
+                    // Snap to nearest 0.5 interval
+                    const roundedVal = Math.round(yearVal * 2) / 2;
+                    updateAll(roundedVal);
+                }
+            }
+        }
+
+        // Update calculations, slider, equations and charts simultaneously
+        function updateAll(year) {
+            window.selectedYear = year;
+            
+            // 1. Sync UI Inputs
+            document.getElementById('yearSlider').value = year;
+            document.getElementById('sliderVal').textContent = parseFloat(year).toFixed(1);
+            document.getElementById('calcYear').textContent = parseFloat(year).toFixed(1);
+
+            // 2. Perform Calculations
+            const height = calculateHeight(year);
+            const velocity = calculateDerivative(year);
+
+            // 3. Render exact calculations
+            document.getElementById('outHeight').textContent = height.toFixed(2);
+            document.getElementById('outVelocity font-bold').textContent = velocity.toFixed(3);
+
+            // Update formula displays utilizing LaTeX format
+            const heightFormulaDiv = document.getElementById('katexHeightEq');
+            const velocityFormulaDiv = document.getElementById('katexVelocityEq');
+            
+            heightFormulaDiv.textContent = `$$H(${parseFloat(year).toFixed(1)}) = \\frac{12}{1 + 5 e^{-0.22 \\cdot ${parseFloat(year).toFixed(1)}}} = ${height.toFixed(2)}\\text{ m}$$`;
+            velocityFormulaDiv.textContent = `$$H'(${parseFloat(year).toFixed(1)}) = \\frac{13.2 e^{-0.22 \\cdot ${parseFloat(year).toFixed(1)}}}{(1 + 5 e^{-0.22 \\cdot ${parseFloat(year).toFixed(1)}})^2} = ${velocity.toFixed(3)}\\text{ m/year}$$`;
+
+            // Rerender KaTeX elements
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('katexHeightEq'));
+                renderMathInElement(document.getElementById('katexVelocityEq'));
+            }
+
+            // Update Layman text
+            document.getElementById('laymanText').innerHTML = getLaymanInterpretation(year, height, velocity);
+
+            // 4. Force Chart redraw to update vertical highlight line
+            heightChart.update();
+            velocityChart.update();
+        }
+
+        // Initialize listener triggers
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            
+            // Slider interaction listeners
+            const slider = document.getElementById('yearSlider');
+            slider.addEventListener('input', (e) => {
+                updateAll(parseFloat(e.target.value));
+            });
+
+            // Set initial value
+            updateAll(7.0);
+        });
+    </script>
+</body>
+</html>
